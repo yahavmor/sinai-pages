@@ -274,7 +274,7 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
   } }catch(e){}
-  var PHONES={"mali": "972542203069", "yehuda": ""}, NAMES={"mali": "מלי", "yehuda": "יהודה"}, HOOK='', PAGE='thanks-israeli', AUD='israeli';
+  var PHONES={"mali": "972542203069", "yehuda": "972543975974"}, NAMES={"mali": "מלי", "yehuda": "יהודה"}, HOOK='', PAGE='thanks-israeli', AUD='israeli';
   var WA_MSG='היי, הגעתי מהאתר ואשמח לפרטים על המקבץ הישראלי', ADS={"form_submit": "", "wa_click": "", "call_click": ""};
   var T=window.SINAI_TAGS||{};
   function qs(k){ try{ return new URLSearchParams(location.search).get(k)||''; }catch(e){ return ''; } }
@@ -332,8 +332,9 @@ footer .rights{font-size:12px;color:#a3977f;margin-top:10px}
       if(act!=='wa_click'&&act!=='call_click'){ track(act); return; }  /* קישורים רגילים, רק נספרים */
       e.preventDefault();
       if(have.length===0){ track(act,{who:'none'}); say('המספר יתווסף כשמלי ויהודה יעבירו אותו'); return; }
-      if(have.length===1){ track(act,{who:have[0]}); var h=href(act,have[0]); if(act==='wa_click') window.open(h,'_blank','noopener'); else location.href=h; return; }
-      openSheet(act);
+      /* גרסה 14.3 (בקשת יהודה 27.12): חיוג - יהודה, וואטסאפ - מלי. בלי בחירה. אם המספר של אחד חסר - השני */
+      var who=(act==='call_click'?'yehuda':'mali'); if(!PHONES[who]) who=have[0];
+      track(act,{who:who}); var h=href(act,who); if(act==='wa_click') window.open(h,'_blank','noopener'); else location.href=h;
     });
   });
   track('thanks_view', {from:qs('p'), lid:qs('lid')});
